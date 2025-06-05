@@ -29,6 +29,13 @@ example2 = {'chosen_action_prob': {'U': [0.6, 0.05, 0.05, 0.3], 'L': [0, 0.9, 0.
             'opening_door_reward': {10: -3, 11: 2, 12: 15, 13: -6, 14: 3, 15: -10, 16: 17, 17: 0, 18: 1, 19: -2},
             'step_punishment': -2,
             'seed': 42}
+example3 = {'chosen_action_prob': {'U': [1, 0, 0, 0], 'L': [0, 1, 0, 0],
+                                   'R': [0, 0, 1, 0], 'D': [0, 0, 0, 1]},
+            'finished_reward': 200,
+            'opening_door_reward': {10: -3, 11: 2, 12: 15, 13: -6, 14: 3, 15: -10, 16: 17, 17: 0, 18: 1, 19: -2},
+            'step_punishment': -2,
+            'seed': 42}
+
 # experiment with the seed as well
 problem1 = (
     (99,99,99,99,99,99),
@@ -36,6 +43,14 @@ problem1 = (
     (99,99,99,10,98,99),
     (99,98,98,98,98,99),
     (99,20,98,98,1 ,99),
+    (99,99,99,99,99,99),
+)
+problem3 = (
+    (99,99,99,99,99,99),
+    (99,2 ,98,98,98,99),
+    (99,99,99,99,98,99),
+    (99,98,98,98,98,99),
+    (99,99,98,98,1 ,99),
     (99,99,99,99,99,99),
 )
 
@@ -59,10 +74,12 @@ problem2 = (
 
 def main():
     debug_mode = True
-    game = pressure_plate.create_pressure_plate_game((100, problem1, example2, debug_mode))
+    game = pressure_plate.create_pressure_plate_game((30, problem1, example, debug_mode))
     solve(game)
-    game2 = pressure_plate.create_pressure_plate_game((200, problem2, example, debug_mode))
+    game2 = pressure_plate.create_pressure_plate_game((30, problem1, example2, debug_mode))
     solve(game2)
+    # game3 = pressure_plate.create_pressure_plate_game((100, problem1, example3, debug_mode))
+    # solve(game3)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,9 @@ AGENT = 1
 GOAL = 2
 AGENT_ON_GOAL = 3
 PENALTY_DOOR_CLOSED = 5
+OPEN_DOOR_REWARD = 10
+PUSH_BLOCK_REWARD = 3
+
 
 
 # LOCKED_DOORS = [40,...,49]
@@ -28,6 +31,7 @@ class Controller:
         """
         self.original_game = game
         self.rows, self.cols = game._map.shape
+        self.agent_loc = game._agent_pos
         self.plates_by_type = defaultdict(list)
         self.doors_by_type = defaultdict(list)
         self.find_plate_and_door_types(game._map)
@@ -39,7 +43,7 @@ class Controller:
         self.V = {s: 0 for s in self.states}
         self.pi = {s: "D" for s in self.states}
         self.create_optimal_policy()
-        # self.print_policy()
+        self.print_policy()
         # self.print_transitions()
 
     def choose_next_action(self, state):
@@ -48,10 +52,7 @@ class Controller:
         board, agent_loc, steps, done, successful = state
         if done or successful:
             return None
-        action = self.pi.get(board.tobytes(), None)
-        print("now in choose_next_action")
-        print(f"Agent at {agent_loc} chose action: {action}")
-        return action
+        return  self.pi.get(board.tobytes(), None)
 
     def create_all_states_transitions(self, init_mutable_state, max_steps):
         queue = deque()
@@ -76,7 +77,7 @@ class Controller:
 
     def successors(self, game_map, agent_loc):
         successors = []
-        actions = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
+        actions = {"U": (1, 0), "D": (-1, 0), "L": (0, -1), "R": (0, 1)}
         for action, (r, c) in actions.items():
 
             new_agent_loc = (agent_loc[0] + r, agent_loc[1] + c)
@@ -127,20 +128,20 @@ class Controller:
             return
 
         block_target = board[new_block_loc]
-        reward = self.original_game._step_punishment
+        reward = PUSH_BLOCK_REWARD + self.original_game._step_punishment
 
         if block_target == FLOOR:
             board[new_agent_loc] = AGENT
             board[agent_loc] = FLOOR
             board[new_block_loc] = target
-            successor = (board, new_agent_loc, action, reward)
-
+            if not self.is_dead_end(board, new_block_loc):
+                successor = (board, new_agent_loc, action, reward)
         elif block_target == target + 10:
             board[new_agent_loc] = AGENT
             board[agent_loc] = FLOOR
             board[new_block_loc] = target + 20
             reward += self.open_doors(board, target + 10)
-            successor = (board, new_agent_loc, action, reward)
+            successor = (board, new_agent_loc, action, reward+OPEN_DOOR_REWARD)
 
         return successor
 
@@ -233,18 +234,27 @@ class Controller:
 
     def print_transitions(self):
         """Print the transitions: for each state-action pair, show the resulting state and reward."""
-        print("\nTransitions:")
-        for (state, action), (next_state, reward) in self.transitions.items():
-            board = np.frombuffer(state,
-                                  dtype=self.original_game._map.dtype).reshape(
-                self.original_game._map.shape)
-            next_board = np.frombuffer(next_state,
-                                       dtype=self.original_game._map.dtype).reshape(
-                self.original_game._map.shape)
-            agent_pos = tuple(np.argwhere(
-                (board == AGENT) | (board == AGENT_ON_GOAL)).flatten())
-            new_agent_pos = tuple(np.argwhere(
-                (next_board == AGENT) | (
-                            next_board == AGENT_ON_GOAL)).flatten())
-            print(
-                f"State: {agent_pos} | Action: {action} | Next State: {new_agent_pos} | Reward: {reward}")
+        print("Transitions len:" + str(len(self.transitions)))
+
+    def is_dead_end(self, board, block_loc):
+        r, c = block_loc
+        directions = [(1, 0), (-1, 0), (0, -1), (0, 1)]
+        for dr, dc in directions:
+            ar, ac = r + dr, c + dc
+            br, bc = r - dr, c - dc
+            if (0 <= ar < self.rows and 0 <= ac < self.cols and
+                0 <= br < self.rows and 0 <= bc < self.cols):
+                cell_a = board[ar, ac]
+                cell_b = board[br, bc]
+                can_stand = (cell_a in (FLOOR, AGENT, AGENT_ON_GOAL) or
+                             (40 <= cell_a < 50))
+                can_push = (cell_b in (FLOOR, board[r, c] + 10) or
+                            (40 <= cell_b < 50))
+                if can_stand and can_push:
+                    return False
+        return True
+
+
+
+
+

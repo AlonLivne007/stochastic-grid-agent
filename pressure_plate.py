@@ -6,6 +6,10 @@ GOAL = 2
 AGENT_ON_GOAL = 3
 WALL = 99
 FLOOR = 98
+# LOCKED_DOORS = [40,...,49]
+# PRESSED_PLATES = [30,...,39]
+# PRESSURE_PLATES = [20,...,29]
+# KEY_BLOCKS = [10,...,19]
 
 
 class Game:
