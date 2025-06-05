@@ -13,7 +13,7 @@ AGENT = 1
 GOAL = 2
 AGENT_ON_GOAL = 3
 PENALTY_DOOR_CLOSED = 5
-ACTION_SPACE = ["U", "R", "D", "L"]
+
 
 # LOCKED_DOORS = [40,...,49]
 # PRESSED_PLATES = [30,...,39]
@@ -31,10 +31,12 @@ class Controller:
         self.plates_by_type = defaultdict(list)
         self.doors_by_type = defaultdict(list)
         self.find_plate_and_door_types(game._map)
-        self.all_states = self.create_all_states(game.get_current_state(),
-                                                 game.get_max_steps())
-        self.V = {s: 0 for s in self.all_states}
-        self.pi = {s: "U" for s in self.all_states}
+        self.states = set()
+        self.transitions = {}
+        self.create_all_states_transitions(game.get_current_state(),
+                                           game.get_max_steps())
+        self.V = {s: 0 for s in self.states}
+        self.pi = {s: "U" for s in self.states}
         self.create_optimal_policy()
 
     def choose_next_action(self, state):
@@ -42,12 +44,11 @@ class Controller:
         """
         return np.random.choice(["U", "R", "D", "L"])
 
-    def create_all_states(self, init_mutable_state, max_steps):
-        visited = set()
+    def create_all_states_transitions(self, init_mutable_state, max_steps):
         queue = deque()
         game_map, agent_loc, _, _, _ = init_mutable_state
         byte_map = game_map.tobytes()
-        visited.add(byte_map)
+        self.states.add(byte_map)
         queue.append((game_map, agent_loc, 0))
         while queue:
             game_map, agent_loc, steps = queue.popleft()
@@ -55,16 +56,14 @@ class Controller:
             if steps > max_steps:
                 continue
             moves = self.successors(game_map, agent_loc)
-            for next_map, next_pos in moves:
+            for next_map, next_pos, action, reward in moves:
                 byte_map = next_map.tobytes()
-                if byte_map not in visited:
-                    visited.add(byte_map)
+                if byte_map not in self.states:
+                    self.transitions[(game_map.tobytes(), action)] = (byte_map, reward)
+                    self.states.add(byte_map)
                     queue.append((next_map, next_pos, steps + 1))
 
-            return visited
-
     def successors(self, game_map, agent_loc):
-        board = game_map.copy()
         successors = []
         actions = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
         for action, (r, c) in actions.items():
@@ -73,59 +72,64 @@ class Controller:
             if not (0 <= new_agent_loc[0] < self.rows and
                     0 <= new_agent_loc[1] < self.cols):
                 continue
-            target = board[new_agent_loc[0], new_agent_loc[1]]
+            target = game_map[new_agent_loc[0], new_agent_loc[1]]
+            successor = None
 
-            clear = FLOOR
             if target == GOAL:
-                successors.extend(
-                    self.handle_goal(board, agent_loc, new_agent_loc, clear))
-            if target == FLOOR:
-                successors.extend(
-                    self.handle_floor(board, agent_loc, new_agent_loc, clear, ))
+                successor = self.handle_goal(game_map, agent_loc, new_agent_loc,
+                                             action)
+            elif target == FLOOR:
+                successor = self.handle_floor(game_map, agent_loc, new_agent_loc,
+                                              action)
             elif target in range(10, 20):
-                successors.extend(
-                    self.handle_block(board, agent_loc, new_agent_loc, r, c,
-                                      clear, target))
+                successor = self.handle_block(game_map, agent_loc, new_agent_loc,
+                                              r, c, target, action)
+
+            if successor:
+                successors.append(successor)
 
         return successors
 
-    def handle_goal(self, board, agent_loc, new_agent_loc, clear):
+    def handle_goal(self, board, agent_loc, new_agent_loc, action):
         board = board.copy()
         board[new_agent_loc] = AGENT_ON_GOAL
-        board[agent_loc] = clear
-        return [(board, new_agent_loc)]
+        board[agent_loc] = FLOOR
+        reward = self.original_game._finished_reward - self.original_game._step_punishment
+        return (board, new_agent_loc, action, reward)
 
-    def handle_floor(self, board, agent_loc, new_agent_loc, clear):
+    def handle_floor(self, board, agent_loc, new_agent_loc, action):
         board = board.copy()
         board[new_agent_loc] = AGENT
-        board[agent_loc] = clear
-        return [(board, new_agent_loc)]
+        board[agent_loc] = FLOOR
+        reward = self.original_game._step_punishment
+        return (board, new_agent_loc, action, reward)
 
-    def handle_block(self, board, agent_loc, new_agent_loc, r, c, clear,
-                     target):
+    def handle_block(self, board, agent_loc, new_agent_loc, r, c,
+                     target, action):
         board = board.copy()
-        successors = []
+        successor = None
         new_block_loc = (new_agent_loc[0] + r, new_agent_loc[1] + c)
         if not (0 <= new_block_loc[0] < self.rows and
                 0 <= new_block_loc[1] < self.cols):
-            return successors
+            return
 
         block_target = board[new_block_loc]
+        reward = self.original_game._step_punishment
 
         if block_target == FLOOR:
             board[new_agent_loc] = AGENT
-            board[agent_loc] = clear
+            board[agent_loc] = FLOOR
             board[new_block_loc] = target
-            successors.append((board, new_agent_loc))
+            successor = (board, new_agent_loc, action,reward)
 
         elif block_target == target + 10:
             board[new_agent_loc] = AGENT
-            board[agent_loc] = clear
+            board[agent_loc] = FLOOR
             board[new_block_loc] = target + 20
-            self.open_doors(board, target + 10)
-            successors.append((board, new_agent_loc))
+            reward += self.open_doors(board, target + 10)
+            successor = (board, new_agent_loc, action, reward)
 
-        return successors
+        return successor
 
     def open_doors(self, board, pressure_plate):
         all_pressed = all(board[r, c] == pressure_plate + 10 for (r, c) in
@@ -133,6 +137,9 @@ class Controller:
         if all_pressed:
             for (r, c) in self.doors_by_type[pressure_plate + 20]:
                 board[r, c] = FLOOR
+                return self.original_game._opening_door_reward[
+                    pressure_plate - 10]
+        return 0
 
     def find_plate_and_door_types(self, board):
         """Initialize plates and doors by type from the given map."""
@@ -144,30 +151,47 @@ class Controller:
                 elif cell in range(40, 50):  # Locked door
                     self.doors_by_type[cell].append((r, c))
 
-
-
     def policy_evaluation(self):
         """Evaluate the current policy."""
+        actions_space = ["U", "L", "R", "D"]
         new_V = {}
-        for state in self.all_states:
+        for state in self.states:
             action = self.pi[state]
             new_value = 0
-            for i , p in enumerate(self.original_game._chosen_action_prob[action]):
+
+            for i, p in enumerate(self.original_game._chosen_action_prob[action]):
                 if p == 0:
                     continue
-                next_state = self.get_next_state(state, ACTION_SPACE[i])
+                next_state,reward = self.transitions.get((state, actions_space[i]), (None, 0))
                 if next_state is None:
                     continue
-                reward = self.get_reward(state,next_state)
                 new_value += p * (reward + self.V[next_state])
+
             new_V[state] = new_value
         self.V = new_V
 
-
-
-
     def policy_improvement(self):
-        pass
+        """Improve the current policy based on the evaluated values."""
+        actions_space = ["U", "L", "R", "D"]
+        for state in self.states:
+            best_action = None
+            best_value = float('-inf')
+
+            for action in actions_space:
+                value = 0
+                for i, p in enumerate(self.original_game._chosen_action_prob[action]):
+                    if p == 0:
+                        continue
+                    next_state, reward = self.transitions.get((state, actions_space[i]), (None, 0))
+                    if next_state is None:
+                        continue
+                    value += p * (reward + self.V[next_state])
+
+                if value > best_value:
+                    best_value = value
+                    best_action = action
+
+            self.pi[state] = best_action
 
     def create_optimal_policy(self):
         for _ in range(
