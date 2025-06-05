@@ -31,18 +31,27 @@ class Controller:
         self.plates_by_type = defaultdict(list)
         self.doors_by_type = defaultdict(list)
         self.find_plate_and_door_types(game._map)
+        self.goal_loc = self.find_goal(game._map)
         self.states = set()
         self.transitions = {}
         self.create_all_states_transitions(game.get_current_state(),
                                            game.get_max_steps())
         self.V = {s: 0 for s in self.states}
-        self.pi = {s: "U" for s in self.states}
+        self.pi = {s: "D" for s in self.states}
         self.create_optimal_policy()
+        # self.print_policy()
+        # self.print_transitions()
 
     def choose_next_action(self, state):
         """Choose next action for a pressure plate game given the current state of the game.
         """
-        return np.random.choice(["U", "R", "D", "L"])
+        board, agent_loc, steps, done, successful = state
+        if done or successful:
+            return None
+        action = self.pi.get(board.tobytes(), None)
+        print("now in choose_next_action")
+        print(f"Agent at {agent_loc} chose action: {action}")
+        return action
 
     def create_all_states_transitions(self, init_mutable_state, max_steps):
         queue = deque()
@@ -53,13 +62,15 @@ class Controller:
         while queue:
             game_map, agent_loc, steps = queue.popleft()
 
-            if steps > max_steps:
+            if agent_loc == self.goal_loc or steps > max_steps:
                 continue
+
             moves = self.successors(game_map, agent_loc)
             for next_map, next_pos, action, reward in moves:
                 byte_map = next_map.tobytes()
+                self.transitions[(game_map.tobytes(), action)] = (
+                    byte_map, reward)
                 if byte_map not in self.states:
-                    self.transitions[(game_map.tobytes(), action)] = (byte_map, reward)
                     self.states.add(byte_map)
                     queue.append((next_map, next_pos, steps + 1))
 
@@ -79,10 +90,12 @@ class Controller:
                 successor = self.handle_goal(game_map, agent_loc, new_agent_loc,
                                              action)
             elif target == FLOOR:
-                successor = self.handle_floor(game_map, agent_loc, new_agent_loc,
+                successor = self.handle_floor(game_map, agent_loc,
+                                              new_agent_loc,
                                               action)
             elif target in range(10, 20):
-                successor = self.handle_block(game_map, agent_loc, new_agent_loc,
+                successor = self.handle_block(game_map, agent_loc,
+                                              new_agent_loc,
                                               r, c, target, action)
 
             if successor:
@@ -120,7 +133,7 @@ class Controller:
             board[new_agent_loc] = AGENT
             board[agent_loc] = FLOOR
             board[new_block_loc] = target
-            successor = (board, new_agent_loc, action,reward)
+            successor = (board, new_agent_loc, action, reward)
 
         elif block_target == target + 10:
             board[new_agent_loc] = AGENT
@@ -159,10 +172,12 @@ class Controller:
             action = self.pi[state]
             new_value = 0
 
-            for i, p in enumerate(self.original_game._chosen_action_prob[action]):
+            for i, p in enumerate(
+                    self.original_game._chosen_action_prob[action]):
                 if p == 0:
                     continue
-                next_state,reward = self.transitions.get((state, actions_space[i]), (None, 0))
+                next_state, reward = self.transitions.get(
+                    (state, actions_space[i]), (None, 0))
                 if next_state is None:
                     continue
                 new_value += p * (reward + self.V[next_state])
@@ -179,10 +194,12 @@ class Controller:
 
             for action in actions_space:
                 value = 0
-                for i, p in enumerate(self.original_game._chosen_action_prob[action]):
+                for i, p in enumerate(
+                        self.original_game._chosen_action_prob[action]):
                     if p == 0:
                         continue
-                    next_state, reward = self.transitions.get((state, actions_space[i]), (None, 0))
+                    next_state, reward = self.transitions.get(
+                        (state, actions_space[i]), (None, 0))
                     if next_state is None:
                         continue
                     value += p * (reward + self.V[next_state])
@@ -198,3 +215,36 @@ class Controller:
                 self.original_game.get_max_steps()):  # Number of iterations for policy evaluation
             self.policy_evaluation()
             self.policy_improvement()
+
+    def find_goal(self, map):
+        pos = np.argwhere(map == GOAL)
+        return tuple(pos[0]) if len(pos) > 0 else None
+
+    def print_policy(self):
+        """Print the policy: for each state, show the action chosen."""
+        print("Policy:")
+        for board_bytes, action in self.pi.items():
+            board = np.frombuffer(board_bytes,
+                                  dtype=self.original_game._map.dtype).reshape(
+                self.original_game._map.shape)
+            agent_pos = tuple(np.argwhere(
+                (board == AGENT) | (board == AGENT_ON_GOAL)).flatten())
+            print(f"\nAgent at: {agent_pos} | Action: {action}")
+
+    def print_transitions(self):
+        """Print the transitions: for each state-action pair, show the resulting state and reward."""
+        print("\nTransitions:")
+        for (state, action), (next_state, reward) in self.transitions.items():
+            board = np.frombuffer(state,
+                                  dtype=self.original_game._map.dtype).reshape(
+                self.original_game._map.shape)
+            next_board = np.frombuffer(next_state,
+                                       dtype=self.original_game._map.dtype).reshape(
+                self.original_game._map.shape)
+            agent_pos = tuple(np.argwhere(
+                (board == AGENT) | (board == AGENT_ON_GOAL)).flatten())
+            new_agent_pos = tuple(np.argwhere(
+                (next_board == AGENT) | (
+                            next_board == AGENT_ON_GOAL)).flatten())
+            print(
+                f"State: {agent_pos} | Action: {action} | Next State: {new_agent_pos} | Reward: {reward}")
