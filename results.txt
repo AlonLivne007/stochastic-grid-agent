@@ -1,0 +1,425 @@
+##  problem1 ##
+Path found: 17
+States found: 61
+
+	Finished in 27 Steps.
+	Reward result-> 301 
+	Door opened at step True
+Solved problem1 in 0.646 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 28 Steps.
+	Reward result-> 141 
+	Door opened at step True
+Solved problem1 in 0.071 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 33 Steps.
+	Reward result-> 188.5 
+	Door opened at step True
+Solved problem1 in 0.078 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 34 Steps.
+	Reward result-> 129 
+	Door opened at step True
+Solved problem1 in 0.094 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 45 Steps.
+	Reward result-> 17 
+	Door opened at step True
+Solved problem1 in 0.079 seconds
+###############################################
+##  problem2 ##
+Path found: 51
+States found: 444
+
+	Finished in 84 Steps.
+	Reward result-> 205 
+	Door opened at step True
+Solved problem2 in 13.643 seconds
+###############################################
+Path found: 51
+States found: 444
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]
+ [99 98 98 98 99 99 99 99 99 99 99 99 99 99 99]
+ [99 98 99 98 99 99 99 99 99 99 98 98 99 99 99]
+ [99 98 99 98 98 99 25 98 99 99 98 98 98 99 99]
+ [99 98 99 98  2 45 98 98 98 98 98 98 98 99 99]
+ [99 98 99 99 99 99 98 98 99 99 99 42 99 99 99]
+ [99 98 98 98 98 99 99 99 99 99 22 98 98 99 99]
+ [99 99 99 99 98 99 98 98 98 99 98  1 98 99 99]
+ [99 98 98 98 98 99 12 98 98 99 98 98 98 99 99]
+ [99 98 99 99 23 98 98 15 98 99 99 98 99 99 99]
+ [99 98 99 99 98 98 98 98 98 99 20 98 10 98 99]
+ [99 98 99 99 98 98 99 98 98 99 98 98 98 98 99]
+ [99 98 99 99 98 13 98 98 98 40 98 98 98 98 99]
+ [99 98 43 98 98 98 98 98 98 99 31 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -398
+Solved problem2 in 14.039 seconds
+###############################################
+Path found: 51
+States found: 444
+
+	Finished in 144 Steps.
+	Reward result-> 163.0 
+	Door opened at step True
+Solved problem2 in 13.372 seconds
+###############################################
+Path found: 51
+States found: 444
+
+	Finished in 101 Steps.
+	Reward result-> -134 
+	Door opened at step True
+Solved problem2 in 13.371 seconds
+###############################################
+Path found: 51
+States found: 444
+
+	Finished in 121 Steps.
+	Reward result-> -360 
+	Door opened at step True
+Solved problem2 in 13.249 seconds
+###############################################
+##  problem3 ##
+Path found: 17
+States found: 61
+
+	Finished in 23 Steps.
+	Reward result-> 309 
+	Door opened at step True
+Solved problem3 in 0.072 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 92 Steps.
+	Reward result-> 13 
+	Door opened at step True
+Solved problem3 in 0.098 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 80 Steps.
+	Reward result-> 165.0 
+	Door opened at step True
+Solved problem3 in 0.074 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 30 Steps.
+	Reward result-> 145 
+	Door opened at step True
+Solved problem3 in 0.081 seconds
+###############################################
+Path found: 17
+States found: 61
+
+	Finished in 45 Steps.
+	Reward result-> 17 
+	Door opened at step True
+Solved problem3 in 0.081 seconds
+###############################################
+##  problem4 ##
+Path found: 15
+States found: 35
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99]
+ [99  2 98 98 41 98 98 99]
+ [99 98 99 99 99 98 98 99]
+ [99 98 99 98 98 11 21 99]
+ [99 40 99 98 99 99 99 99]
+ [99 10 98 98 98 98 20 99]
+ [99 98 98 98 98  1 98 99]
+ [99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -400
+Solved problem4 in 0.045 seconds
+###############################################
+Path found: 15
+States found: 35
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99]
+ [99  2 98 98 41 98 98 99]
+ [99 98 99 99 99 98 98 99]
+ [99 98 99 98 98 11 21 99]
+ [99 40 99 98 99 99 99 99]
+ [99 10 98 98 98 98 20 99]
+ [99  1 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -400
+Solved problem4 in 0.053 seconds
+###############################################
+Path found: 15
+States found: 35
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99]
+ [99  2 98 98 98 98 98 99]
+ [99 98 99 99 99 98 98 99]
+ [99 98 99 98 98 98 31 99]
+ [99 40 99 98 99 99 99 99]
+ [99 10 98 98 98 98 20 99]
+ [99 98 98  1 98 98 98 99]
+ [99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -80.0
+Solved problem4 in 0.043 seconds
+###############################################
+Path found: 15
+States found: 35
+
+	Finished in 47 Steps.
+	Reward result-> 77 
+	Door opened at step True
+Solved problem4 in 0.041 seconds
+###############################################
+Path found: 15
+States found: 35
+
+	Finished in 22 Steps.
+	Reward result-> 155 
+	Door opened at step True
+Solved problem4 in 0.038 seconds
+###############################################
+##  problem5 ##
+Path found: 35
+States found: 267
+
+	Finished in 65 Steps.
+	Reward result-> 236 
+	Door opened at step True
+Solved problem5 in 0.393 seconds
+###############################################
+Path found: 35
+States found: 267
+
+	Finished in 132 Steps.
+	Reward result-> -47 
+	Door opened at step True
+Solved problem5 in 0.406 seconds
+###############################################
+Path found: 35
+States found: 267
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99]
+ [99 32 98 98 98 98 98 98 98 99]
+ [99 98 98 11 98 98 98 99 98 99]
+ [99 98  1 99 10 99 99 99 98 99]
+ [99 98 99 99 98 98 98 99 40 99]
+ [99 41 99 98 98 98 21 99 98 99]
+ [99 98 99 98 98 98 20 99 98 99]
+ [99 98 99 99 99 99 99 99 98 99]
+ [99  2 98 98 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -85.0
+Solved problem5 in 0.330 seconds
+###############################################
+Path found: 35
+States found: 267
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99]
+ [99 32 98 98 98 98 98 98 98 99]
+ [99 98 98 98 98 98 10 99 98 99]
+ [99 98 98 99 98 99 99 99 98 99]
+ [99 98 99 99 98 98 98 99 40 99]
+ [99 41 99 98 98  1 21 99 98 99]
+ [99 98 99 98 11 98 20 99 98 99]
+ [99 98 99 99 99 99 99 99 98 99]
+ [99  2 98 98 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -815
+Solved problem5 in 0.387 seconds
+###############################################
+Path found: 35
+States found: 267
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99]
+ [99 32 98 98 98 98 98 98 98 99]
+ [99 98 98  1 98 98 10 99 98 99]
+ [99 98 98 99 98 99 99 99 98 99]
+ [99 98 99 99 98 98 98 99 40 99]
+ [99 98 99 98 98 98 31 99 98 99]
+ [99 98 99 98 98 98 20 99 98 99]
+ [99 98 99 99 99 99 99 99 98 99]
+ [99  2 98 98 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -985
+Solved problem5 in 0.352 seconds
+###############################################
+##  problem6 ##
+Path found: 51
+States found: 446
+
+	Finished in 86 Steps.
+	Reward result-> 201 
+	Door opened at step True
+Solved problem6 in 13.395 seconds
+###############################################
+Path found: 51
+States found: 446
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]
+ [99 99 99 99 99 99 99 99 99 99 98 98 98 98 99]
+ [99 99 99 98 98 99 99 99 99 99 98 99 98 98 99]
+ [99 99 98 98 98 99 99 98 25 99 98 98 99 98 99]
+ [99 99 98 98 98 98 98 98 45 98  2 98 99 98 99]
+ [99 99 99 42 99 99 99 98 98 99 99 99 99 98 99]
+ [99 99 98 98 22 99 99 99 99 99 98 98 98 98 99]
+ [99 99 98 98 98 99  1 98 98 99 98 99 99 99 99]
+ [99 99 98 98 98 99 98 98 12 99 98 98 98 98 99]
+ [99 99 99 98 99 99 98 98 98 15 23 99 99 98 99]
+ [99 98 98 98 30 99 98 98 98 98 98 99 99 98 99]
+ [99 98 98 98 98 99 98 98 99 98 98 99 99 98 99]
+ [99 98 98 98 98 98 98 98 98 13 98 99 99 98 99]
+ [99 98 98 98 31 99 98 98 98 98 98 98 43 98 99]
+ [99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -401
+Solved problem6 in 13.335 seconds
+###############################################
+Path found: 51
+States found: 446
+
+	Finished in 154 Steps.
+	Reward result-> 158.0 
+	Door opened at step True
+Solved problem6 in 13.260 seconds
+###############################################
+Path found: 51
+States found: 446
+
+	Finished in 108 Steps.
+	Reward result-> -162 
+	Door opened at step True
+Solved problem6 in 13.401 seconds
+###############################################
+Path found: 51
+States found: 446
+
+	Finished in 125 Steps.
+	Reward result-> -380 
+	Door opened at step True
+Solved problem6 in 13.329 seconds
+###############################################
+##  problem7 ##
+Path found: 123
+States found: 1384
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]
+ [99 98 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 98 99]
+ [99 98 99 21 98 99 33 98 98 98 98 98 98 98 99]
+ [99 98 99 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 98 99 11 98 99 98 98 98 98 98 98 98 98 99]
+ [99 98 99 98 98 99 10 98 98  1 98 99 99 99 99]
+ [99 98 99 99 99 99 99 99 41 99 99 99 98  2 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 14 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 20 98 98 44 98 98 98 24 99 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 40 99]
+ [99 98 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -389
+Solved problem7 in 5.166 seconds
+###############################################
+Path found: 123
+States found: 1384
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]
+ [99  1 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 98 99]
+ [99 98 99 21 98 99 23 98 98 98 98 98 98 98 99]
+ [99 98 99 98 98 43 98 98 98 13 98 98 98 98 99]
+ [99 98 99 11 98 99 98 98 10 98 98 98 98 98 99]
+ [99 98 99 98 98 99 98 98 98 98 98 99 99 99 99]
+ [99 98 99 99 99 99 99 99 41 99 99 99 98  2 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 14 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 20 98 98 44 98 98 98 24 99 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 40 99]
+ [99 98 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -400
+Solved problem7 in 4.903 seconds
+###############################################
+Path found: 123
+States found: 1384
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]
+ [99 98 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 98 99]
+ [99 98 99 21 98 99 33 98 98 98 98 98 98 98 99]
+ [99 98 99 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 98 99 11 98 99 98 98 98 98 98 98 98 98 99]
+ [99 98 99 98 98 99 10  1 98 98 98 99 99 99 99]
+ [99 98 99 99 99 99 99 99 41 99 99 99 98  2 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 14 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 20 98 98 44 98 98 98 24 99 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 40 99]
+ [99 98 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -90.0
+Solved problem7 in 4.776 seconds
+###############################################
+Path found: 123
+States found: 1384
+Game result:
+	Map state ->
+ [[99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]
+ [99 98 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 98 99]
+ [99 98 99 21 98 99 33 98 98 10 98 98 98 98 99]
+ [99 98 99 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 98 99 11 98 99 98 98 98  1 98 98 98 98 99]
+ [99 98 99 98 98 99 98 98 98 98 98 99 99 99 99]
+ [99 98 99 99 99 99 99 99 41 99 99 99 98  2 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 14 99 98 98 99]
+ [99 98 99 98 98 98 99 98 98 98 98 99 98 98 99]
+ [99 98 99 20 98 98 44 98 98 98 24 99 98 98 99]
+ [99 98 99 99 99 99 99 99 99 99 99 99 99 40 99]
+ [99 98 98 98 98 98 98 98 98 98 98 98 98 98 99]
+ [99 99 99 99 99 99 99 99 99 99 99 99 99 99 99]] 
+	Finished in 200 Steps.
+	Reward result-> -780
+Solved problem7 in 4.691 seconds
+###############################################
+Path found: 123
+States found: 1384
